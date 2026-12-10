@@ -62,5 +62,12 @@ describe('@jsdoc/cli/lib/flags', () => {
     it('is a function', () => {
       expect(parseFlags).toBeFunction();
     });
+
+    it('keeps numeric-looking paths as strings', () => {
+      const parsed = parseFlags(['--destination', '456', '123']);
+
+      expect(parsed.destination).toBe('456');
+      expect(parsed._).toEqual(['123']);
+    });
   });
 });
