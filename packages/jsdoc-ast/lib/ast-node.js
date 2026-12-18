@@ -454,6 +454,16 @@ export function getInfo(node) {
       info.type = info.node.declaration ? info.node.declaration.type : Syntax.ObjectExpression;
 
       if (info.node.declaration) {
+        const [binding] = info.node.declaration.declarations ?? [];
+        if (
+          info.node.declaration.declarations?.length === 1 &&
+          binding.id.type === Syntax.Identifier &&
+          binding.init?.type === Syntax.ClassExpression
+        ) {
+          info.type = Syntax.ClassExpression;
+          break;
+        }
+
         if (isFunction(info.node.declaration)) {
           info.paramnames = getParamNames(info.node.declaration);
         }
