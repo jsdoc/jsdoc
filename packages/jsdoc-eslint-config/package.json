@@ -15,7 +15,7 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-simple-import-sort": "^14.0.0",
-    "globals": "^17.15.0"
+    "globals": "^17.15.1"
   },
   "peerDependencies": {
     "eslint": "^10.17.0",

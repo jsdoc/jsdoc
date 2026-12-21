@@ -21,7 +21,7 @@
     "escape-string-regexp": "^5.0.0",
     "eslint": "^10.17.0",
     "execa": "^10.2.1",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "hereby": "^1.15.2",
     "husky": "^9.1.7",
     "installed-check": "^11.0.0",
