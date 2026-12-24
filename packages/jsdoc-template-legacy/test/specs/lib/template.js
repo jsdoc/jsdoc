@@ -26,10 +26,15 @@ describe('@jsdoc/template-legacy layout', () => {
 
     const result = template.render('container.tmpl', {
       docs: [],
-      env: { conf: { templates: { default: { includeDate: false } } }, version: { number: '5.0.0' } },
+      env: {
+        conf: { templates: { default: { includeDate: false } } },
+        version: { number: '5.0.0' },
+      },
       title: 'Example',
     });
 
-    expect(result).toContain('<meta name="viewport" content="width=device-width, initial-scale=1">');
+    expect(result).toContain(
+      '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    );
   });
 });
