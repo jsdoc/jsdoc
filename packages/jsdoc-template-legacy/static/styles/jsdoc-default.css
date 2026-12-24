@@ -374,3 +374,24 @@ header .signature {
 .disabled {
   color: #454545;
 }
+
+@media (max-width: 767px) {
+  #main,
+  nav {
+    float: none;
+    width: auto;
+    overflow-wrap: anywhere;
+  }
+
+  section {
+    margin-right: 0;
+    padding-inline: 12px;
+    overflow-x: auto;
+  }
+
+  nav {
+    border-top: 1px solid #ccc;
+    border-left: 0;
+    padding: 12px;
+  }
+}
