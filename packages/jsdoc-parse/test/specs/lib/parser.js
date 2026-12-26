@@ -20,7 +20,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { Syntax, Walker } from '@jsdoc/ast';
+import { config, Env } from '@jsdoc/core';
 import { Doclet } from '@jsdoc/doclet';
+import { Dictionary } from '@jsdoc/tag';
 
 import { attachTo } from '../../../lib/handlers.js';
 import * as jsdocParser from '../../../lib/parser.js';
@@ -99,6 +101,48 @@ describe('@jsdoc/parse/lib/parser', () => {
     });
 
     describe('parse', () => {
+      it('documents top-level using declarations in modules by default', () => {
+        const sourceCode = `javascript:
+          /** A synchronous resource. */
+          using file = openFile();
+
+          /** An asynchronous resource. */
+          await using connection = openConnection();`;
+
+        attachTo(parser);
+        const { doclets } = parser.parse(sourceCode);
+
+        expect(Array.from(doclets, ({ name, description }) => [name, description])).toEqual([
+          ['file', 'A synchronous resource.'],
+          ['connection', 'An asynchronous resource.'],
+        ]);
+      });
+
+      for (const [option, settings] of [
+        ['sourceType', { sourceType: 'script' }],
+        ['source.type', { source: { type: 'script' } }],
+      ]) {
+        it(`preserves script parsing with the ${option} option`, () => {
+          const env = new Env();
+          env.conf = { ...config.defaultConfig, ...settings };
+          env.tags = Dictionary.fromEnv(env);
+          const scriptParser = jsdocParser.createParser(env);
+          const sourceCode = `javascript:
+            with (settings) {}
+
+            /** A script declaration. */
+            var command = 1;`;
+
+          try {
+            attachTo(scriptParser);
+            const { doclets } = scriptParser.parse(sourceCode);
+            expect(Array.from(doclets, ({ name }) => name)).toEqual(['command']);
+          } finally {
+            scriptParser._stopListening();
+          }
+        });
+      }
+
       it('emits `parseBegin` events before it parses any files', () => {
         const spy = jasmine.createSpy();
         const sourceFiles = ['javascript:/** @name foo */'];

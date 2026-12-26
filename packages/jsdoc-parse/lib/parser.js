@@ -239,7 +239,6 @@ export class Parser extends EventEmitter {
     let e = {
       filename: sourceName,
     };
-    let sourceType;
 
     this.emit('fileBegin', e);
     this._log.info(`Parsing ${sourceName} ...`);
@@ -254,7 +253,7 @@ export class Parser extends EventEmitter {
       sourceName = e.filename;
 
       sourceCode = pretreat(e.source);
-      sourceType = this._conf.source ? this._conf.source.type : undefined;
+      const sourceType = this._conf.source?.type ?? this._conf.sourceType;
 
       ast = builder.build(sourceCode, sourceName, sourceType);
       if (ast) {
