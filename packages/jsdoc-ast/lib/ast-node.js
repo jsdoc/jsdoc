@@ -274,7 +274,8 @@ export function nodeToValue(node) {
         if (prop.value.type === Syntax.Literal) {
           tempObject[key] = prop.value.value;
         } else {
-          tempObject[key] = nodeToValue(prop);
+          // Keep the key even if an anonymous function has no name to display.
+          tempObject[key] = nodeToValue(prop.value) ?? '';
         }
       });
 
