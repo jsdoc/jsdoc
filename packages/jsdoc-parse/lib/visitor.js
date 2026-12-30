@@ -265,7 +265,8 @@ function makeDefaultParamFinisher() {
     }
 
     documentedParams = doclet.params ??= [];
-    params = code.node.params ?? code.node.value?.params ?? [];
+    // Named exports keep the function inside the export declaration.
+    params = code.node.params ?? code.node.value?.params ?? code.node.declaration?.params ?? [];
     defaultValues = findDefaultParams(params);
 
     for (let i = 0, j = 0, l = params.length; i < l; i++) {
@@ -564,6 +565,10 @@ function makeSymbolFoundEvent(node, parser, filename) {
 
     // like `foo as bar` in: export {foo as bar}
     case Syntax.ExportSpecifier:
+      if (astNode.isFunction(node.declaration)) {
+        extras.finishers.push(makeDefaultParamFinisher());
+      }
+
       e = new SymbolFound(node, parser, filename, extras);
 
       trackVars(parser, node, e);

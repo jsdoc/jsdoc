@@ -76,4 +76,21 @@ describe('default parameters', () => {
       expect(setSardines.params[0].defaultvalue).toBeTrue();
     });
   });
+
+  describe('ES2015 exports', () => {
+    const docSet3 = jsdoc.getDocSetFromFile('test/fixtures/defaultparams3.js');
+
+    it('should infer parameter defaults for named exports', () => {
+      const setNickname = docSet3.getByLongname('module:user.setNickname')[0];
+
+      expect(setNickname.params[0].defaultvalue).toBe('Buster');
+    });
+
+    it('should infer only undocumented defaults for default exports', () => {
+      const setPreferences = docSet3.getByLongname('module:user')[1];
+
+      expect(setPreferences.params[0].defaultvalue).toBeFalse();
+      expect(setPreferences.params[1].defaultvalue).toBe('blue');
+    });
+  });
 });
