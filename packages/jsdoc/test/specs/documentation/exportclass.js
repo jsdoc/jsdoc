@@ -25,4 +25,14 @@ describe('export class', () => {
   it('should merge the class description with the doclet for the class', () => {
     expect(bar.classdesc).toBe('Class description');
   });
+
+  it('should keep an exported class global when merging its constructor doclet', () => {
+    const widget = jsdoc
+      .getDocSetFromFile('test/fixtures/exportclassglobal.js')
+      .getByLongname('Widget')[0];
+
+    expect(widget.memberof).toBeUndefined();
+    expect(widget.scope).toBe('global');
+    expect(widget.params[0].name).toBe('name');
+  });
 });
