@@ -128,6 +128,7 @@ const { KNOWN_FLAGS, YARGS_FLAGS } = (() => {
     array: [],
     boolean: [],
     coerce: {},
+    configuration: { 'parse-numbers': false },
     narg: {},
     normalize: [],
   };
