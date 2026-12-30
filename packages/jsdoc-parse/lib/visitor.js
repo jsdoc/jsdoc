@@ -314,14 +314,22 @@ function makeConstructorFinisher(parser) {
     let nodeId;
     let parentDoclet;
 
-    // for class declarations that are named module exports, the node that's documented is the
-    // ExportNamedDeclaration, not the ClassDeclaration
-    if (code.node.parent.parent.parent?.type === Syntax.ExportNamedDeclaration) {
-      nodeId = code.node.parent.parent.parent.nodeId;
-    }
-    // otherwise, we want the ClassDeclaration
-    else {
-      nodeId = code.node.parent.parent.nodeId;
+    const classNode = code.node.parent.parent;
+    const parent = classNode.parent;
+    // The export owns the documented symbol for both "export class Foo" and
+    // "export const Foo = class {}", when there is only one binding.
+    if (parent?.type === Syntax.ExportNamedDeclaration) {
+      nodeId = parent.nodeId;
+    } else if (
+      classNode.type === Syntax.ClassExpression &&
+      parent?.type === Syntax.VariableDeclarator &&
+      parent.id.type === Syntax.Identifier &&
+      parent.parent?.declarations?.length === 1 &&
+      parent.parent.parent?.type === Syntax.ExportNamedDeclaration
+    ) {
+      nodeId = parent.parent.parent.nodeId;
+    } else {
+      nodeId = classNode.nodeId;
     }
     doclets = parser._docletStore.docletsByNodeId.get(nodeId);
     // Use the first documented doclet for the parent node.

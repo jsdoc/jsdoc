@@ -26,3 +26,39 @@ describe('export class', () => {
     expect(bar.classdesc).toBe('Class description');
   });
 });
+
+describe('exported class expression', () => {
+  const docSet = jsdoc.getDocSetFromFile('test/fixtures/exportclass.js');
+  const point = docSet
+    .getByLongname('module:foo.Point')
+    .filter(({ undocumented }) => !undocumented);
+
+  it('documents a single exported class and combines the class and constructor descriptions', () => {
+    expect(point.length).toBe(1);
+    expect(point[0].kind).toBe('class');
+    expect(point[0].scope).toBe('static');
+    expect(point[0].classdesc).toBe('Exported class expression.');
+    expect(point[0].description).toBe('Creates a point.');
+    expect(point[0].params.map(({ name }) => name)).toEqual(['x']);
+    expect(
+      docSet.getByLongname('module:foo~Point').filter(({ undocumented }) => !undocumented)
+    ).toEqual([]);
+  });
+
+  it('keeps the member and method on the exported class', () => {
+    const [property] = docSet.getByLongname('module:foo.Point#x');
+    const [method] = docSet.getByLongname('module:foo.Point#read');
+
+    expect(property.description).toBe('The x coordinate.');
+    expect(property.scope).toBe('instance');
+    expect(method.description).toBe('Reads the x coordinate.');
+    expect(method.scope).toBe('instance');
+  });
+
+  it('leaves an ordinary exported constant unchanged', () => {
+    const [constant] = docSet.getByLongname('module:foo.defaultX');
+
+    expect(constant.kind).toBe('constant');
+    expect(constant.scope).toBe('static');
+  });
+});
