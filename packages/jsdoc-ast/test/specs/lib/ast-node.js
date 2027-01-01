@@ -595,6 +595,23 @@ describe('@jsdoc/ast/lib/ast-node', () => {
       expect(astNode.nodeToValue(binaryExpression)).toBe('');
     });
 
+    it('should use the value of each object property, including nested expressions', () => {
+      const node = parse('var o = { limit: -1, nested: { enabled: false }, mode: config.mode };')
+        .declarations[0].init;
+
+      expect(JSON.parse(astNode.nodeToValue(node))).toEqual({
+        limit: -1,
+        nested: '{"enabled":false}',
+        mode: 'config.mode',
+      });
+    });
+
+    it('should retain null and keep properties whose values have no name', () => {
+      const node = parse('var o = { data: null, callback: function() {} };').declarations[0].init;
+
+      expect(astNode.nodeToValue(node)).toBe('{"data":null,"callback":""}');
+    });
+
     it('should understand and ignore ExperimentalSpreadProperty', () => {
       expect(astNode.nodeToValue(experimentalObjectRestSpread)).toBe('{"three":4}');
     });

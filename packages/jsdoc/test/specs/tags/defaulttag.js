@@ -82,6 +82,13 @@ describe('@default tag', () => {
     expect(multilineObject.defaultvaluetype).toBe('object');
   });
 
+  it('should keep the values of array properties in an object default', () => {
+    const sorters = docSet.getByLongname('sorters')[0];
+
+    expect(sorters.defaultvalue).toBe(JSON.stringify({ $config: '["lazy"]', value: '[]' }));
+    expect(sorters.defaultvaluetype).toBe('object');
+  });
+
   it('When symbol has a @default tag with an array, the doclet should contain the stringified array', () => {
     const arr = docSet.getByLongname('arr')[0];
     const testArray = ['foo', true, 19];

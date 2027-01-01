@@ -48,6 +48,9 @@ var multilineObject = {
 };
 
 /** @default */
+var sorters = { $config: ['lazy'], value: [] };
+
+/** @default */
 var arr = ['foo', true, 19];
 
 /**
